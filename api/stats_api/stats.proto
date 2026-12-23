@@ -1,0 +1,11 @@
+syntax = "proto3";
+package underground.stats;
+option go_package = "underground/internal/pb/stats_api";
+import "google/api/annotations.proto";
+import "models/stats_model.proto";
+service StatsService {
+  rpc GetPlayerStats(GetPlayerStatsRequest) returns (underground.models.PlayerStatsModel) {
+    option (google.api.http) = { get: "/stats/{player}" };
+  }
+}
+message GetPlayerStatsRequest { string player = 1; }

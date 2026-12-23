@@ -1,0 +1,8 @@
+database:
+  dsn: postgres://admin:admin@localhost:5432/underground?sslmode=disable
+redis:
+  addr: localhost:6379
+kafka:
+  addr: localhost:9092
+  topic: game.finished
+statsAddr: localhost:50052

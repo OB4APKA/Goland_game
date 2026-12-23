@@ -1,0 +1,10 @@
+syntax = "proto3";
+package underground.models;
+option go_package = "underground/internal/pb/models";
+message PlayerStatsModel {
+  string player = 1;
+  int64 games = 2;
+  int64 won = 3;
+  int64 lost = 4;
+  int64 ore = 5;
+}

@@ -1,0 +1,11 @@
+syntax = "proto3";
+package underground.models;
+option go_package = "underground/internal/pb/models";
+message GameModel {
+  string id = 1;
+  string player = 2;
+  repeated string cells = 3;
+  int32 moves = 4;
+  int32 ore = 5;
+  string status = 6;
+}

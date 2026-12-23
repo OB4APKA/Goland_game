@@ -1,0 +1,8 @@
+database:
+  dsn: postgres://admin:Pila8922@postgres:5432/underground?sslmode=disable
+redis:
+  addr: redis:6379
+kafka:
+  addr: kafka:9094
+  topic: game.finished
+statsAddr: stats:50052

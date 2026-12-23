@@ -1,0 +1,28 @@
+syntax = "proto3";
+package underground.game;
+option go_package = "underground/internal/pb/game_api";
+import "google/api/annotations.proto";
+import "models/game_model.proto";
+import "models/stats_model.proto";
+service GameService {
+  rpc CreateGame(CreateGameRequest) returns (underground.models.GameModel) {
+    option (google.api.http) = { post: "/games" body: "*" };
+  }
+  rpc GetGame(GetGameRequest) returns (underground.models.GameModel) {
+    option (google.api.http) = { get: "/games/{game_id}" };
+  }
+  rpc Dig(DigRequest) returns (underground.models.GameModel) {
+    option (google.api.http) = { post: "/games/{game_id}/dig" body: "*" };
+  }
+  rpc GetPlayerStats(GetPlayerStatsRequest) returns (underground.models.PlayerStatsModel) {
+    option (google.api.http) = { get: "/games/stats/{player}" };
+  }
+}
+message CreateGameRequest { string player = 1; }
+message GetGameRequest { string game_id = 1; }
+message DigRequest {
+  string game_id = 1;
+  int32 x = 2;
+  int32 y = 3;
+}
+message GetPlayerStatsRequest { string player = 1; }
